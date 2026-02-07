@@ -35,12 +35,57 @@ const App: React.FC = () => {
       <Header />
       <main className="container mx-auto px-4 py-8 md:py-12">
         <section className="text-center pt-8 pb-12 md:pt-12 md:pb-16">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-700 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">
+            Work-ready notes hub
+          </span>
+          <h1 className="mt-4 text-4xl md:text-5xl font-extrabold text-white tracking-tight">
             RGPV SETU
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-slate-400">
-            RGPV Setu is an independent educational platform that compiles handwritten notes and important academic topics for reference purposes only. All study materials available on this website are the intellectual property of their respective original authors. Full credit for the content goes to the real owners. RGPV Setu does not claim ownership of any third-party materials and shares them solely to support students in their academic preparation.
+            A professional, distraction-free library of handwritten notes, important topics, and curated revision
+            workflows. Built to help you stay consistent, ace exams, and keep your fundamentals sharp for placements.
           </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm text-slate-300">
+            <span className="flex items-center gap-2 rounded-full border border-slate-700 px-4 py-2">
+              <i className="fa-solid fa-layer-group text-indigo-300"></i>
+              Semester-wise structure
+            </span>
+            <span className="flex items-center gap-2 rounded-full border border-slate-700 px-4 py-2">
+              <i className="fa-solid fa-bolt text-amber-300"></i>
+              Quick revision flow
+            </span>
+            <span className="flex items-center gap-2 rounded-full border border-slate-700 px-4 py-2">
+              <i className="fa-solid fa-briefcase text-emerald-300"></i>
+              Work-ready mindset
+            </span>
+          </div>
+        </section>
+        <section className="mb-12 grid gap-6 lg:grid-cols-3">
+          {[
+            {
+              title: 'Focused study stacks',
+              description: 'Each subject is organized into essential notes, key formulas, and highlight topics.',
+              icon: 'fa-solid fa-book-open-reader',
+            },
+            {
+              title: 'Weekly momentum',
+              description: 'Simple revision loops keep you sharp without last-minute stress or burnout.',
+              icon: 'fa-solid fa-chart-line',
+            },
+            {
+              title: 'Placement-first prep',
+              description: 'Stay aligned with practicals, viva prep, and concept recall for interviews.',
+              icon: 'fa-solid fa-laptop-code',
+            },
+          ].map((card) => (
+            <article key={card.title} className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 shadow-lg">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/20 text-indigo-300">
+                <i className={card.icon}></i>
+              </div>
+              <h2 className="mt-4 text-xl font-semibold text-white">{card.title}</h2>
+              <p className="mt-2 text-sm text-slate-400">{card.description}</p>
+            </article>
+          ))}
         </section>
         <NotesSection id="sem1" title="1st Semester Notes & Imp Topic" subjects={sem1Subjects} />
         <NotesSection id="sem2" title="2nd Semester Notes & Imp Topic" subjects={sem2Subjects} />
